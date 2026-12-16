@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotdealAI — AI 식품 핫딜 분석기</title>
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🔥</div>
+        <div>
+          <h1>HotdealAI</h1>
+          <p class="brand-sub">AI 식품 핫딜 분석 &amp; 영양성분 비교</p>
+        </div>
+        <span id="statsBadge" class="stats-pill">불러오는 중...</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="crawl-group">
+          <select id="crawlLimit" title="불러올 게시글 수">
+            <option value="30">30개</option>
+            <option value="50" selected>50개</option>
+            <option value="100">100개</option>
+          </select>
+          <button id="btnCrawl" class="btn btn-primary">최신 핫딜 불러오기</button>
+        </div>
+        <button id="btnBatchAnalyze" class="btn btn-secondary">미분석 일괄 분석</button>
+      </div>
+    </div>
+
+    <div id="jobProgressBar" class="job-progress hidden">
+      <div class="job-progress-inner">
+        <div class="job-progress-text">
+          <span id="jobProgressLabel">분석 준비 중...</span>
+          <span id="jobProgressCount">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="jobProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <button id="btnCancelJob" class="btn btn-sm btn-danger">중단</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="filter-bar">
+    <div class="filter-inner">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="상품명·키워드 검색 또는 AI 시맨틱 검색 (예: 제로음료, 고단백 간식)" />
+        <label class="checkbox-inline" title="본문/제목에 직접 확인된 내용만 AI 검색">
+          <input type="checkbox" id="chkStrictAI" />
+          <span>엄격</span>
+        </label>
+        <button id="btnAISearch" class="btn btn-accent">AI 검색</button>
+        <button id="btnClearAI" class="btn btn-ghost hidden">초기화</button>
+      </div>
+
+      <div class="filter-controls">
+        <select id="mallFilter">
+          <option value="ALL">쇼핑몰: 전체</option>
+          <option value="쿠팡">쿠팡</option>
+          <option value="지마켓">지마켓</option>
+          <option value="11번가">11번가</option>
+          <option value="네이버스토어">네이버스토어</option>
+          <option value="롯데온">롯데온</option>
+          <option value="토스쇼핑">토스쇼핑</option>
+          <option value="오늘의집">오늘의집</option>
+          <option value="톡딜">톡딜</option>
+          <option value="기타">기타</option>
+        </select>
+
+        <select id="statusFilter">
+          <option value="ALL">상태: 전체</option>
+          <option value="ANALYZED">분석완료만</option>
+          <option value="UNANALYZED">미분석만</option>
+        </select>
+
+        <select id="sortOrder">
+          <option value="LATEST">정렬: 최신순</option>
+          <option value="PRICE_ASC">가격 낮은순</option>
+          <option value="UNIT_ASC">100g/ml 단가 낮은순</option>
+          <option value="DISCOUNT_DESC">할인율 높은순</option>
+        </select>
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="chkHideEnded" />
+          <span>종료 숨기기</span>
+        </label>
+      </div>
+    </div>
+    <div id="aiSearchBanner" class="ai-banner hidden"></div>
+  </section>
+
+  <main class="workspace">
+    <section class="list-pane">
+      <div class="list-header">
+        <label class="checkbox-inline">
+          <input type="checkbox" id="chkSelectAll" />
+          <span>현재 목록 전체 선택</span>
+        </label>
+        <span id="filteredCount" class="muted">0건</span>
+      </div>
+      <div id="dealList" class="deal-list"></div>
+    </section>
+
+    <section id="detailPane" class="detail-pane">
+      <div class="empty-detail">
+        <div class="empty-icon">🛒</div>
+        <h2>핫딜을 선택해 주세요</h2>
+        <p>왼쪽 목록에서 상품을 클릭하면 AI 요약, 댓글 여론, 단가 및 식약처 영양정보를 확인할 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="compareBar" class="compare-bar hidden">
+    <span id="compareCountText">0개 선택됨</span>
+    <div class="compare-bar-actions">
+      <button id="btnOpenCompare" class="btn btn-primary">단가 · 영양 비교하기</button>
+      <button id="btnAnalyzeSelected" class="btn btn-secondary">선택 항목 분석</button>
+      <button id="btnClearSelection" class="btn btn-ghost">선택 해제</button>
+    </div>
+  </div>
+
+  <div id="compareModal" class="modal hidden">
+    <div class="modal-backdrop" id="compareBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>선택 상품 단가 · 영양 비교</h3>
+        <button id="btnCloseCompare" class="btn btn-ghost">✕</button>
+      </div>
+      <div id="compareBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="static/app.js"></script>
+</body>
+</html>

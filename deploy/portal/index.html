@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ssamgoo.p-e.kr — 프로젝트 허브</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent2: #8b5cf6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 65%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .container {
+      width: min(880px, 100%);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+    }
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    .card h2 {
+      margin: 4px 0 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .enter {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>ssamgoo Project Hub</h1>
+      <p class="subtitle">직접 만든 웹 서비스 및 미니 프로젝트 모음</p>
+    </header>
+    <section class="grid">
+      <a class="card" href="/Omok/">
+        <div class="icon">⚫</div>
+        <h2>3인 아이템 오목 아레나</h2>
+        <p>실시간 멀티플레이 3인 오목 웹 게임. 다양한 전략 아이템과 방 매칭을 지원합니다.</p>
+        <span class="enter">/Omok/ 바로가기 →</span>
+      </a>
+      <a class="card" href="/Hotdeal/">
+        <div class="icon">🔥</div>
+        <h2>HotdealAI</h2>
+        <p>식품 핫딜 크롤링, Gemini AI 가격·단가·댓글 여론 요약 및 식약처 영양성분 비교 웹 앱입니다.</p>
+        <span class="enter">/Hotdeal/ 바로가기 →</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

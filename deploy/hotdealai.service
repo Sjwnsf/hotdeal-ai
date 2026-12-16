@@ -1,0 +1,16 @@
+[Unit]
+Description=HotdealAI FastAPI Web Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/HotdealAI
+EnvironmentFile=/home/ubuntu/HotdealAI/.env
+ExecStart=/home/ubuntu/HotdealAI/.venv/bin/uvicorn web_server:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips="127.0.0.1"
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
