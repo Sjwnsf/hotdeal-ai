@@ -25,8 +25,7 @@ HotdealAI/
 │       └── app.js
 └── deploy/
     ├── hotdealai.service    # Ubuntu systemd 서비스 파일 (--proxy-headers 포함)
-    ├── nginx-ssamgoo.conf   # ssamgoo.p-e.kr(/, /Omok/, /Hotdeal/) HTTPS + Rate Limit Nginx 설정
-    └── portal/index.html    # 메인 포털 페이지
+    └── nginx-ssamgoo.conf   # ssamgoo.p-e.kr(/, /Omok/, /Hotdeal/) HTTPS + Rate Limit Nginx 설정
 ```
 
 ---
@@ -121,9 +120,9 @@ git push -u origin main
    sudo systemctl status hotdealai
    ```
 5. **메인 포털 & HTTPS Nginx 연결**:
+   - 메인 포털 페이지(`index.html`)는 별도 저장소(`https://github.com/Sjwnsf/Main_Archive.git`)에서 관리하며 `/var/www/ssamgoo-portal/index.html`로 배포합니다.
    ```bash
    sudo mkdir -p /var/www/ssamgoo-portal
-   sudo cp deploy/portal/index.html /var/www/ssamgoo-portal/index.html
    sudo cp deploy/nginx-ssamgoo.conf /etc/nginx/sites-available/ssamgoo.p-e.kr
    sudo ln -sf /etc/nginx/sites-available/ssamgoo.p-e.kr /etc/nginx/sites-enabled/ssamgoo.p-e.kr
    sudo nginx -t && sudo systemctl reload nginx
