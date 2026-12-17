@@ -106,7 +106,7 @@ git push -u origin main
    - `ALLOWED_ORIGINS=https://ssamgoo.p-e.kr`
 3. **기존 로컬 `hotdeals.db` 초기 데이터 업로드 (`scp`)** (로컬 PC PowerShell에서 실행):
    ```powershell
-   scp -i <SSH_KEY_PATH> "c:\Users\sjwnsf\Desktop\AI Project\HotdealAI\hotdeals.db" ubuntu@<ORACLE_SERVER_IP>:/home/ubuntu/HotdealAI/hotdeals.db
+   scp -i <SSH_KEY_PATH> "c:\Users\sjwnsf\Desktop\AI Project\Main_Archive\HotdealAI\hotdeals.db" ubuntu@<ORACLE_SERVER_IP>:/home/ubuntu/HotdealAI/hotdeals.db
    ```
    서버에서 권한 확인:
    ```bash
